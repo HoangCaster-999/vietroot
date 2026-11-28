@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viet Roots – Getränkekarte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Poppins:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  /* ===== Farben anpassen ===== */
+  :root {
+    --gold: #F5B70A;
+    --gold-soft: rgba(245,183,10,.55);
+    --text: #FFFFFF;
+    --muted: rgba(255,255,255,.72);
+    --line: rgba(255,255,255,.35);
+  }
+  html, body { margin:0; padding:0; background:transparent !important; }
+  * { box-sizing:border-box; }
+  body {
+    font-family:'Poppins',sans-serif; color:var(--text);
+    text-shadow:0 1px 3px rgba(0,0,0,.55);
+    -webkit-font-smoothing:antialiased;
+  }
+  .menu { max-width:1200px; margin:0 auto; padding:40px 24px 60px; }
+  .menu-title { text-align:center; margin-bottom:10px; }
+  .menu-title h1 { font-family:'Prata',serif; font-weight:400; color:var(--gold);
+    font-size:clamp(38px,6vw,64px); margin:0; letter-spacing:.02em; }
+  .menu-title p { margin:6px 0 0; color:var(--muted); letter-spacing:.35em; text-transform:uppercase; font-size:13px; }
+
+  .cat { margin-top:70px; }
+  .cat-head { display:flex; align-items:center; justify-content:center; gap:22px; }
+  .cat-head h2 { font-family:'Prata',serif; font-weight:400; color:var(--gold);
+    font-size:clamp(28px,4vw,42px); margin:0; text-align:center; }
+  .orn { flex:0 1 120px; height:1px; background:linear-gradient(90deg,transparent,var(--gold)); position:relative; }
+  .orn:last-child { background:linear-gradient(90deg,var(--gold),transparent); }
+  .orn::after { content:""; position:absolute; top:-3px; width:7px; height:7px; background:var(--gold); transform:rotate(45deg); }
+  .orn:first-child::after { right:-3px; }
+  .orn:last-child::after { left:-3px; }
+  .cat-sub { text-align:center; color:var(--muted); font-size:15px; margin:10px 0 0; font-weight:300; }
+
+  /* ===== Karten (wie Original) ===== */
+  .grid { display:flex; flex-wrap:wrap; justify-content:center; gap:56px 40px; margin-top:44px; }
+  .grid .card { flex:0 0 calc((100% - 80px) / 3); }
+  .card { text-align:center; display:flex; flex-direction:column; align-items:center; }
+  .num { font-family:'Prata',serif; font-size:36px; line-height:1; }
+  .card h3 { font-family:'Prata',serif; font-weight:400; color:var(--gold); font-size:30px; line-height:1.2; margin:14px 0 6px; }
+  sup { font-family:'Poppins',sans-serif; font-size:12px; color:var(--text); margin-left:3px; vertical-align:super; font-weight:400; }
+  .tag { display:inline-block; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold);
+    border:1px solid var(--gold-soft); border-radius:20px; padding:2px 12px; margin-bottom:6px; }
+  .desc { font-size:18px; line-height:1.55; margin:4px 0 0; max-width:340px; }
+  .desc em { display:block; font-style:normal; color:var(--muted); font-size:15px; margin-top:4px; }
+  .line { width:146px; height:1px; background:var(--line); margin:22px 0 16px; }
+  .price { color:var(--gold); font-size:28px; }
+
+  /* ===== Listen (Softdrinks, Bier) ===== */
+  .list { display:grid; grid-template-columns:1fr 1fr; gap:6px 70px; margin-top:40px; }
+  .row, .wrow { display:flex; justify-content:space-between; align-items:baseline; gap:16px;
+    padding:14px 0; border-bottom:1px solid rgba(255,255,255,.14); }
+  .rn { display:flex; flex-direction:column; }
+  .name { font-size:19px; }
+  .note { font-size:14px; color:var(--muted); font-weight:300; margin-top:2px; }
+  .note.it { font-style:italic; }
+  .rp { display:flex; gap:22px; white-space:nowrap; }
+  .p { color:var(--gold); font-size:19px; }
+  .p small { color:var(--muted); font-size:13px; margin-right:6px; }
+
+  /* ===== Wein ===== */
+  .wine { display:grid; grid-template-columns:1fr 1fr; gap:40px 70px; margin-top:40px; }
+  .wgroup:first-child { grid-row:span 2; }
+  .whead { display:grid; grid-template-columns:1fr 76px 76px; align-items:end; border-bottom:1px solid var(--gold-soft); padding-bottom:8px; }
+  .whead h3 { font-family:'Prata',serif; font-weight:400; color:var(--gold); font-size:26px; margin:0; }
+  .whead span { text-align:right; color:var(--muted); font-size:13px; }
+  .wrow { display:grid; grid-template-columns:1fr 76px 76px; }
+  .wp { text-align:right; color:var(--gold); font-size:19px; white-space:nowrap; }
+
+  /* ===== Legende ===== */
+  .legend { margin-top:80px; text-align:center; color:var(--muted); font-size:13px; line-height:1.9; font-weight:300; }
+  .legend b { color:var(--gold); font-weight:500; }
+  .legend .hint { display:inline-block; margin-bottom:26px; font-size:16px; color:var(--text);
+    border:1px solid var(--gold-soft); padding:10px 26px; border-radius:4px; }
+
+  @media (max-width:960px) {
+    .grid .card { flex-basis:calc((100% - 40px) / 2); }
+    .list, .wine { grid-template-columns:1fr; }
+    .wgroup:first-child { grid-row:auto; }
+  }
+  @media (max-width:600px) {
+    .menu { padding:24px 16px 40px; }
+    /* Mobile: Karten kompakt (Nummer · Name · Preis in einer Zeile) */
+    .grid { gap:0; margin-top:26px; }
+    .grid .card { flex-basis:100%; display:grid; grid-template-columns:32px 1fr auto;
+      column-gap:10px; row-gap:0; align-items:baseline; text-align:left;
+      padding:16px 0; border-bottom:1px solid rgba(255,255,255,.14); }
+    .grid .num { grid-column:1; grid-row:1; font-size:19px; color:var(--muted); }
+    .grid .card h3 { grid-column:2; grid-row:1; font-size:22px; margin:0; }
+    .grid .price { grid-column:3; grid-row:1; font-size:20px; white-space:nowrap; }
+    .grid .tag { grid-column:2 / 4; grid-row:2; justify-self:start; margin:6px 0 0; }
+    .grid .desc { grid-column:2 / 4; grid-row:3; font-size:14.5px; line-height:1.5; max-width:none; margin-top:5px; color:rgba(255,255,255,.88); }
+    .grid .desc em { font-size:13px; }
+    .grid .line { display:none; }
+    .cat { margin-top:54px; }
+    .cat-sub { font-size:13.5px; }
+    .list, .wine { margin-top:22px; }
+    .name, .p, .wp { font-size:17px; }
+    .rp { gap:14px; }
+    .whead, .wrow { grid-template-columns:1fr 62px 66px; }
+    .orn { flex-basis:50px; }
+    .legend { margin-top:50px; font-size:12px; }
+    .legend .hint { font-size:14px; padding:10px 16px; }
+  }
+  @media (max-width:370px) {
+    .row { flex-direction:column; gap:4px; }
+    .rp { align-self:flex-end; }
+    .grid .card h3 { font-size:20px; }
+    .whead, .wrow { grid-template-columns:1fr 56px 62px; }
+    .name, .p, .wp { font-size:16px; }
+  }
+</style>
+</head>
+<body>
+<main class="menu">
+  <div class="menu-title">
+    <h1>Getränke</h1>
+    <p>Drinks · Viet Roots</p>
+  </div>
+
+<section class="cat">
+<div class="cat-head"><span class="orn"></span><h2>Softdrinks</h2><span class="orn"></span></div>
+<p class="cat-sub">Erfrischungsgetränke</p>
+<div class="list">
+<div class="row"><div class="rn"><span class="name">Magnus Wasser</span><span class="note">still / sprudel</span></div><div class="rp"><span class="p"><small>0,25l</small>2,9&nbsp;€</span><span class="p"><small>0,75l</small>6,5&nbsp;€</span></div></div>
+<div class="row"><div class="rn"><span class="name">Coca Cola / Zero<sup>1,2,4,9</sup></span></div><div class="rp"><span class="p"><small>0,2l</small>2,9&nbsp;€</span><span class="p"><small>0,4l</small>4,5&nbsp;€</span></div></div>
+<div class="row"><div class="rn"><span class="name">Fanta / Sprite<sup>2,4</sup></span></div><div class="rp"><span class="p"><small>0,2l</small>2,9&nbsp;€</span><span class="p"><small>0,4l</small>4,5&nbsp;€</span></div></div>
+<div class="row"><div class="rn"><span class="name">Ginger Beer<sup>A</sup></span></div><div class="rp"><span class="p"><small>0,4l</small>4,5&nbsp;€</span></div></div>
+<div class="row"><div class="rn"><span class="name">Ginger Ale<sup>2,4</sup></span></div><div class="rp"><span class="p"><small>0,4l</small>4,5&nbsp;€</span></div></div>
+<div class="row"><div class="rn"><span class="name">Tonic Water<sup>2,4</sup></span></div><div class="rp"><span class="p"><small>0,2l</small>3,5&nbsp;€</span></div></div>
+<div class="row"><div class="rn"><span class="name">Fritz Kola<sup>1,2,4,9</sup></span><span class="note">Original / Super Zero</span></div><div class="rp"><span class="p"><small>0,33l</small>3,9&nbsp;€</span></div></div>
+</div>
+</section>
+<section class="cat">
+<div class="cat-head"><span class="orn"></span><h2>Säfte & Schorle</h2><span class="orn"></span></div>
+<p class="cat-sub">Orange · Apfel · Rhabarber · Lychee · Mango · Maracuja</p>
+<div class="list">
+<div class="row"><div class="rn"><span class="name">Säfte</span></div><div class="rp"><span class="p"><small>0,2l</small>3,2&nbsp;€</span><span class="p"><small>0,4l</small>4,9&nbsp;€</span></div></div>
+<div class="row"><div class="rn"><span class="name">Schorle</span></div><div class="rp"><span class="p"><small>0,2l</small>2,9&nbsp;€</span><span class="p"><small>0,4l</small>4,5&nbsp;€</span></div></div>
+</div>
+</section>
+<section class="cat">
+<div class="cat-head"><span class="orn"></span><h2>Vietnamese Coffee</h2><span class="orn"></span></div>
+<p class="cat-sub">Cà Phê – traditionell mit dem „Phin“-Filter</p>
+<div class="grid">
+<article class="card"><div class="num">01</div><h3>Ca Phe Phin<sup>9</sup></h3><span class="tag">warm</span><p class="desc">Der klassische, langsam aufgebrühte vietnamesische Kaffee mit dem „Phin“-Filter</p><span class="line"></span><div class="price">4,5 €</div></article>
+<article class="card"><div class="num">02</div><h3>Ca Phe Phin Sua<sup>9,G</sup></h3><span class="tag">warm</span><p class="desc">Kräftiger vietnamesischer Kaffee aus dem Phin-Filter, serviert mit gesüßter Kondensmilch</p><span class="line"></span><div class="price">4,9 €</div></article>
+<article class="card"><div class="num">03</div><h3>Ca Phe Sua Da<sup>9,G</sup></h3><span class="tag">Eiskaffee</span><p class="desc">Der berühmte vietnamesische Eiskaffee, gesüßt mit Kondensmilch</p><span class="line"></span><div class="price">5,5 €</div></article>
+<article class="card"><div class="num">04</div><h3>Ca Phe Muoi<sup>9</sup></h3><span class="tag">Eiskaffee</span><p class="desc">Eine seltene Spezialität aus Huế: kräftiger Kaffee, getoppt mit samtiger Sahnecreme und einer Prise Salz</p><span class="line"></span><div class="price">5,5 €</div></article>
+<article class="card"><div class="num">05</div><h3>Ca Phe Cot Dua<sup>9,G</sup></h3><span class="tag">Eiskaffee</span><p class="desc">Vietnamesischer Kokos-Kaffee mit Kokosmilch und Kondensmilch – cremig & erfrischend</p><span class="line"></span><div class="price">5,5 €</div></article>
+</div>
+</section>
+<section class="cat">
+<div class="cat-head"><span class="orn"></span><h2>Hot Tea</h2><span class="orn"></span></div>
+<p class="cat-sub">Hausgemachte Tees</p>
+<div class="grid">
+<article class="card"><div class="num">01</div><h3>Tra Xanh</h3><p class="desc">Grüner Tee mit Gojibeeren</p><span class="line"></span><div class="price">4,5 €</div></article>
+<article class="card"><div class="num">02</div><h3>Tra Hoa Nhai</h3><p class="desc">Jasmintee mit jungen Bio-Jasminblüten und Gojibeeren</p><span class="line"></span><div class="price">4,5 €</div></article>
+<article class="card"><div class="num">03</div><h3>Tra Gung</h3><p class="desc">Frischer Ingwertee mit Orange, Gojibeeren und Honig</p><span class="line"></span><div class="price">4,5 €</div></article>
+<article class="card"><div class="num">04</div><h3>Tra Hoa Hong</h3><p class="desc">Hibiskustee mit Bio-Rosenblättern, Limette, Gojibeeren und Honig</p><span class="line"></span><div class="price">4,5 €</div></article>
+<article class="card"><div class="num">05</div><h3>Tra Bac Ha</h3><p class="desc">Frischer Pfefferminztee mit Gojibeeren, Limette und Honig</p><span class="line"></span><div class="price">4,5 €</div></article>
+<article class="card"><div class="num">06</div><h3>Tra Cam Xa</h3><p class="desc">Frischer Zitronengrastee mit Orange, Kaffirlimettenblatt und Honig</p><span class="line"></span><div class="price">4,9 €</div></article>
+</div>
+</section>
+<section class="cat">
+<div class="cat-head"><span class="orn"></span><h2>Homemade Cold Drinks</h2><span class="orn"></span></div>
+<p class="cat-sub">alkoholfrei · 0,4l</p>
+<div class="grid">
+<article class="card"><div class="num">01</div><h3>Chanh Da</h3><p class="desc">Vietnamesische Limettenlimonade<br><em>Limette, Zucker, Soda, Eis</em></p><span class="line"></span><div class="price">5,9 €</div></article>
+<article class="card"><div class="num">02</div><h3>Me Da<sup>E</sup></h3><p class="desc">Vietnamesische Tamarind-Limonade<br><em>Tamarind, Ananas, Soda, Eis, Erdnuss (optional)</em></p><span class="line"></span><div class="price">5,9 €</div></article>
+<article class="card"><div class="num">03</div><h3>Chanh Leo</h3><p class="desc">Exotische Maracuja-Limonade<br><em>Maracuja, Zucker, Soda, Eis</em></p><span class="line"></span><div class="price">6,5 €</div></article>
+<article class="card"><div class="num">04</div><h3>Viet Roots Wild Berry</h3><p class="desc">Schweppes Wild Berry, Limetten, Minze, Zucker, Beeren, Eis</p><span class="line"></span><div class="price">6,5 €</div></article>
+<article class="card"><div class="num">05</div><h3>Citrus Aloe Fresh</h3><p class="desc">Limetten, Aloe-Vera-Saft, Eis</p><span class="line"></span><div class="price">5,9 €</div></article>
+<article class="card"><div class="num">06</div><h3>Mango Lassi<sup>G</sup></h3><p class="desc">Milch, Mango, Joghurt, Eis</p><span class="line"></span><div class="price">5,9 €</div></article>
+<article class="card"><div class="num">07</div><h3>Sommer Lila Dream</h3><p class="desc">Lychee, Ginger Beer, Limette, Butterfly-Pea-Tee, Eis</p><span class="line"></span><div class="price">6,9 €</div></article>
+<article class="card"><div class="num">08</div><h3>Tra Dao Cam Sa</h3><p class="desc">Vietnamesischer Eistee mit Pfirsich, Orange, Zitronengras, Zucker, Pfirsichsirup, Eis</p><span class="line"></span><div class="price">6,9 €</div></article>
+<article class="card"><div class="num">09</div><h3>Ginger Spark</h3><p class="desc">Vietnamesische Ingwer-Limonade<br><em>Ingwer, Limetten, Ginger Ale, Zucker, Soda, Eis</em></p><span class="line"></span><div class="price">6,9 €</div></article>
+</div>
+</section>
+<section class="cat">
+<div class="cat-head"><span class="orn"></span><h2>Beer</h2><span class="orn"></span></div>
+<p class="cat-sub">Bier vom Fass & aus der Flasche</p>
+<div class="list">
+<div class="row"><div class="rn"><span class="name">Warsteiner vom Fass<sup>A</sup></span></div><div class="rp"><span class="p"><small>0,3l</small>3,9&nbsp;€</span><span class="p"><small>0,5l</small>5,5&nbsp;€</span></div></div>
+<div class="row"><div class="rn"><span class="name">Alsterwasser<sup>A</sup></span></div><div class="rp"><span class="p"><small>0,3l</small>3,9&nbsp;€</span><span class="p"><small>0,5l</small>5,5&nbsp;€</span></div></div>
+<div class="row"><div class="rn"><span class="name">Warsteiner alkoholfrei<sup>A</sup></span><span class="note">< 0,5% vol</span></div><div class="rp"><span class="p"><small>0,33l</small>3,8&nbsp;€</span></div></div>
+<div class="row"><div class="rn"><span class="name">König Ludwig Weizen Hell<sup>A</sup></span></div><div class="rp"><span class="p"><small>0,5l</small>5,5&nbsp;€</span></div></div>
+<div class="row"><div class="rn"><span class="name">König Ludwig Weizen alkoholfrei<sup>A</sup></span><span class="note">< 0,5% vol</span></div><div class="rp"><span class="p"><small>0,5l</small>5,5&nbsp;€</span></div></div>
+<div class="row"><div class="rn"><span class="name">Sai Gon Bier<sup>A</sup></span><span class="note">4,8% vol · Vietnamesisches Lagerbier</span></div><div class="rp"><span class="p"><small>0,33l</small>4,5&nbsp;€</span></div></div>
+<div class="row"><div class="rn"><span class="name">Tiger Bier<sup>A</sup></span><span class="note">5% vol · Mild-herbes Lager aus Singapur</span></div><div class="rp"><span class="p"><small>0,33l</small>4,5&nbsp;€</span></div></div>
+<div class="row"><div class="rn"><span class="name">Singha Bier<sup>A</sup></span><span class="note">5% vol · Thailands bekanntestes Premium-Lager</span></div><div class="rp"><span class="p"><small>0,33l</small>4,5&nbsp;€</span></div></div>
+</div>
+</section>
+<section class="cat">
+<div class="cat-head"><span class="orn"></span><h2>Aperitifs</h2><span class="orn"></span></div>
+<div class="grid">
+<article class="card"><div class="num">01</div><h3>Aperol Spritz</h3><p class="desc">Aperol, Prosecco, Orange, Soda, Eis</p><span class="line"></span><div class="price">7,9 €</div></article>
+<article class="card"><div class="num">02</div><h3>Aperol Maracuja Spritz</h3><p class="desc">Aperol, Maracuja, Prosecco, Orange, Soda, Eis</p><span class="line"></span><div class="price">7,9 €</div></article>
+<article class="card"><div class="num">03</div><h3>Hugo</h3><p class="desc">Prosecco, Holunderblütensirup, Minze, Limetten, Soda, Eis</p><span class="line"></span><div class="price">7,9 €</div></article>
+<article class="card"><div class="num">04</div><h3>Lillet Wild Berry</h3><p class="desc">Lillet, Thomas Henry Wild Berry, Beeren, Eis</p><span class="line"></span><div class="price">7,9 €</div></article>
+<article class="card"><div class="num">05</div><h3>Sarti Spritz</h3><p class="desc">Sarti Rosa, Prosecco, Limetten, Soda, Eis</p><span class="line"></span><div class="price">7,9 €</div></article>
+<article class="card"><div class="num">06</div><h3>Averna auf Eis</h3><p class="desc">Italienischer Kräuterlikör auf Eis</p><span class="line"></span><div class="price">4,5 €</div></article>
+</div>
+</section>
+<section class="cat">
+<div class="cat-head"><span class="orn"></span><h2>Cocktails</h2><span class="orn"></span></div>
+<p class="cat-sub">Signature & Classics</p>
+<div class="grid">
+<article class="card"><div class="num">01</div><h3>Viet Roots Mule<sup>A</sup></h3><span class="tag">Signature</span><p class="desc">Vietnamesischer Reisschnaps, Ginger Beer, gepresster Limettensaft, Minze, Gurke, Zuckersirup</p><span class="line"></span><div class="price">8,5 €</div></article>
+<article class="card"><div class="num">02</div><h3>Lemongrass Mule</h3><span class="tag">Signature</span><p class="desc">Vietnamesischer Reisschnaps, Lemongrass, gepresster Limettensaft, Ginger Ale</p><span class="line"></span><div class="price">8,9 €</div></article>
+<article class="card"><div class="num">03</div><h3>Vietnamese Espresso Martini</h3><span class="tag">Signature</span><p class="desc">Vietnamesischer Reisschnaps, vietnamesischer Espresso, Kahlúa, Kaffeebohnen</p><span class="line"></span><div class="price">8,5 €</div></article>
+<article class="card"><div class="num">04</div><h3>Viet Roots Sunrise</h3><p class="desc">Tequila, Orangensaft, Grenadinesirup</p><span class="line"></span><div class="price">8,5 €</div></article>
+<article class="card"><div class="num">05</div><h3>Thai Basil Smash</h3><p class="desc">Gin, Thai-Basilikum, gepresster Limettensaft, Zuckersirup</p><span class="line"></span><div class="price">8,5 €</div></article>
+<article class="card"><div class="num">06</div><h3>Mojito</h3><p class="desc">Havana Rum, gepresster Limettensaft, Minze, Zuckersirup, Soda</p><span class="line"></span><div class="price">8,5 €</div></article>
+<article class="card"><div class="num">07</div><h3>Raspberry Mojito</h3><p class="desc">Havana Rum, Himbeeren, gepresster Limettensaft, Minze, Zuckersirup, Soda</p><span class="line"></span><div class="price">8,9 €</div></article>
+<article class="card"><div class="num">08</div><h3>Whisky Sour</h3><p class="desc">Whisky, gepresster Limettensaft, Simple Syrup</p><span class="line"></span><div class="price">8,5 €</div></article>
+</div>
+</section>
+<section class="cat">
+<div class="cat-head"><span class="orn"></span><h2>Longdrinks</h2><span class="orn"></span></div>
+<div class="grid">
+<article class="card"><div class="num">01</div><h3>Gin Tonic</h3><p class="desc">Tanqueray / Bombay Sapphire Gin, Tonic Water, Limetten<br><em>Upgrade Hendrick’s / Gin Sul +2 €</em></p><span class="line"></span><div class="price">7,9 €</div></article>
+<article class="card"><div class="num">02</div><h3>Cuba Libre</h3><p class="desc">Havana Club, Cola, Limetten</p><span class="line"></span><div class="price">7,9 €</div></article>
+<article class="card"><div class="num">03</div><h3>Whiskey Cola</h3><p class="desc">Jack Daniel’s, Cola, Limetten</p><span class="line"></span><div class="price">7,9 €</div></article>
+<article class="card"><div class="num">04</div><h3>Screwdriver</h3><p class="desc">Wodka, Orangensaft</p><span class="line"></span><div class="price">7,9 €</div></article>
+<article class="card"><div class="num">05</div><h3>Wodka Wild Berry</h3><p class="desc">Wodka, Wild Berry</p><span class="line"></span><div class="price">7,9 €</div></article>
+</div>
+</section>
+<section class="cat">
+<div class="cat-head"><span class="orn"></span><h2>Shots · 1…2…3… Uống!</h2><span class="orn"></span></div>
+<p class="cat-sub">2cl</p>
+<div class="grid">
+<article class="card"><div class="num">01</div><h3>Lua Moi</h3><p class="desc">40% vol · Traditioneller vietnamesischer Reisschnaps, klar, kräftig und aromatisch, aus jungem Reis – „Vietnam pur“</p><span class="line"></span><div class="price">3,5 €</div></article>
+<article class="card"><div class="num">02</div><h3>Nep Moi</h3><p class="desc">30% vol · Sanfter, süßlicher Reisschnaps aus Klebreis. Mild und angenehm – ideal für Einsteiger</p><span class="line"></span><div class="price">3,5 €</div></article>
+</div>
+</section>
+<section class="cat">
+<div class="cat-head"><span class="orn"></span><h2>Wine</h2><span class="orn"></span></div>
+<p class="cat-sub">Weißwein · Rosé · Rotwein</p>
+<div class="wine">
+<div class="wgroup"><div class="whead"><h3>Weißwein</h3><span>0,2l</span><span>Fl. 1l</span></div>
+<div class="wrow"><div class="rn"><span class="name">Riesling<sup>5</sup></span><span class="note">Herrenberg · Pfalz · Deutschland · 12% vol</span><span class="note it">Halbtrocken, fruchtig, Apfel, Zitrus</span></div><span class="wp">5,9&nbsp;€</span><span class="wp">25,9&nbsp;€</span></div>
+<div class="wrow"><div class="rn"><span class="name">Grauburgunder<sup>5</sup></span><span class="note">Herrenberg · Pfalz · Deutschland · 13% vol</span><span class="note it">Trocken, würzig, reife Birne, Mandel</span></div><span class="wp">5,9&nbsp;€</span><span class="wp">20,9&nbsp;€</span></div>
+<div class="wrow"><div class="rn"><span class="name">Chardonnay<sup>5</sup></span><span class="note">Cavazza · Veneto · Italien · 12% vol</span><span class="note it">Trocken, frisch, Apfel, weiße Blüten</span></div><span class="wp">5,9&nbsp;€</span><span class="wp">20,9&nbsp;€</span></div>
+<div class="wrow"><div class="rn"><span class="name">Sauvignon Blanc<sup>5</sup></span><span class="note">Weingut Kitzer Dreisatz · Rheinhessen · 12,5% vol</span><span class="note it">Trocken, frisch, Zitrusfrüchte, grüne Kräuter</span></div><span class="wp">6,5&nbsp;€</span><span class="wp">22,9&nbsp;€</span></div>
+<div class="wrow"><div class="rn"><span class="name">Weinschorle<sup>5</sup></span></div><span class="wp">5,5&nbsp;€</span><span class="wp">–</span></div>
+</div>
+<div class="wgroup"><div class="whead"><h3>Rosé</h3><span>0,2l</span><span>Fl. 1l</span></div>
+<div class="wrow"><div class="rn"><span class="name">Portugieser Rosé<sup>5</sup></span><span class="note">Vier Jahreszeiten · Pfalz · Deutschland · 12% vol</span><span class="note it">Trocken, frisch, rote Beeren, kräuterig</span></div><span class="wp">5,9&nbsp;€</span><span class="wp">25,9&nbsp;€</span></div>
+</div>
+<div class="wgroup"><div class="whead"><h3>Rotwein</h3><span>0,2l</span><span>Fl. 0,75l</span></div>
+<div class="wrow"><div class="rn"><span class="name">Primitivo<sup>5</sup></span><span class="note">Tor del Colle · Puglia · Italien · 13,5% vol</span><span class="note it">Trocken, vollmundig, dunkle Beeren, weich und fruchtig</span></div><span class="wp">6,9&nbsp;€</span><span class="wp">23,9&nbsp;€</span></div>
+<div class="wrow"><div class="rn"><span class="name">Merlot<sup>5</sup></span><span class="note">Cavazza · Veneto · Italien · 12% vol</span><span class="note it">Trocken, samtig, dunkle Früchte, mild gewürzt</span></div><span class="wp">6,9&nbsp;€</span><span class="wp">23,9&nbsp;€</span></div>
+</div>
+</div>
+</section>
+
+  <div class="legend">
+    <div class="hint">Fragen Sie uns gerne nach weiteren Spirituosen und Longdrink-Variationen</div><br>
+    <b>Allergene:</b> A Glutenhaltiges Getreide · B Krebstiere · C Eier · D Fisch · E Erdnüsse · F Soja · G Milch (inkl. Laktose) ·
+    H Schalenfrüchte · I Sellerie · J Senf · K Sesam · L Schwefeldioxid und Sulfite · M Lupinen · N Weichtiere<br>
+    <b>Zusatzstoffe:</b> 1 mit Farbstoff · 2 mit Konservierungsstoff · 3 mit Antioxidationsmittel · 4 mit Geschmacksverstärker ·
+    5 geschwefelt · 6 geschwärzt · 7 gewachst · 8 mit Phosphat · 9 koffeinhaltig · 10 chininhaltig ·
+    11 mit Süßungsmitteln · 12 enthält Zuckerarten · 13 enthält Phenylalanin · 14 enthält Alkoholallergene
+  </div>
+</main>
+<script>
+  /* Gửi chiều cao cho trang cha (nếu trang cha có lắng nghe) */
+  (function(){
+    function send(){ try{ parent.postMessage({type:'vr-menu-height', height:document.documentElement.scrollHeight}, '*'); }catch(e){} }
+    window.addEventListener('load', send); window.addEventListener('resize', send);
+    if (window.ResizeObserver) new ResizeObserver(send).observe(document.body);
+  })();
+</script>
+</body>
+</html>
