@@ -218,6 +218,9 @@
 </script>
 <script>
 (function(){
+  var INTERVAL = 5000;   /* thời gian đứng yên giữa 2 lần chuyển (ms) */
+  var DURATION = 1200;   /* thời gian trượt mỗi lần (ms) */
+  function ease(p){ return p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; }
   document.querySelectorAll('.slider').forEach(function(sl){
     var tr = sl.querySelector('.track'), slides = tr.children, dots = sl.querySelector('.dots');
     var prev = sl.querySelector('.prev'), next = sl.querySelector('.next');
@@ -234,14 +237,26 @@
       mark(); setTimeout(mark, 60);
     }
     function mark(){ var i = idx(); [].forEach.call(dots.children, function(b, j){ b.classList.toggle('on', j === i); }); }
-    function go(i){ tr.scrollTo({ left: Math.min(i * step(), maxX()), behavior: 'smooth' }); }
+    var raf = 0;
+    function stopAnim(){ if (raf) { cancelAnimationFrame(raf); raf = 0; tr.style.scrollSnapType = ''; tr.style.scrollBehavior = ''; } }
+    function go(i){
+      stopAnim();
+      var from = tr.scrollLeft, to = Math.min(Math.max(i, 0) * step(), maxX()), d = to - from, t0 = null;
+      if (Math.abs(d) < 1) return;
+      tr.style.scrollSnapType = 'none'; tr.style.scrollBehavior = 'auto';
+      raf = requestAnimationFrame(function frame(ts){
+        if (t0 === null) t0 = ts;
+        var p = Math.min(1, (ts - t0) / DURATION);
+        tr.scrollLeft = from + d * ease(p);
+        if (p < 1) raf = requestAnimationFrame(frame);
+        else { raf = 0; tr.style.scrollSnapType = ''; tr.style.scrollBehavior = ''; mark(); }
+      });
+    }
     function fwd(){ if (tr.scrollLeft >= maxX() - 4) go(0); else go(idx() + 1); }
     function back(){ if (tr.scrollLeft <= 4) go(pages() - 1); else go(idx() - 1); }
     next.onclick = function(){ fwd(); restart(); }; prev.onclick = function(){ back(); restart(); };
-    var t; function restart(){ clearInterval(t); t = setInterval(function(){ if (maxX() > 4) fwd(); }, 3500); }
-    sl.addEventListener('mouseenter', function(){ clearInterval(t); });
-    sl.addEventListener('mouseleave', restart);
-    tr.addEventListener('touchstart', function(){ clearInterval(t); }, { passive: true });
+    var t; function restart(){ clearInterval(t); t = setInterval(function(){ if (maxX() > 4 && !document.hidden) fwd(); }, INTERVAL); }
+    tr.addEventListener('touchstart', function(){ stopAnim(); clearInterval(t); }, { passive: true });
     tr.addEventListener('touchend', restart);
     var st; tr.addEventListener('scroll', function(){ clearTimeout(st); st = setTimeout(mark, 80); });
     window.addEventListener('resize', build);
