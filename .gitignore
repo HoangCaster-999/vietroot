@@ -1,0 +1,9 @@
+node_modules/
+dist/
+
+# Werkzeuge zum Bild-Upscaling (lokal, nicht Teil der Website)
+realesrgan-ncnn-vulkan.exe
+vcomp140*.dll
+models/
+input*.jpg
+onepiece_demo.mp4

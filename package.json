@@ -1,0 +1,16 @@
+{
+  "name": "vietroots-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website Viet Roots Asian Fusion Hamburg – statischer Build ohne Abhängigkeiten",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "node build.mjs && node scripts/serve.mjs",
+    "serve": "node scripts/serve.mjs",
+    "deploy": "node scripts/deploy-pages.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
